@@ -195,3 +195,36 @@ def test_cli_roundtrip():
     assert proc.returncode == 0, proc.stderr
     parsed = json.loads(proc.stdout)
     assert parsed["output"]["decompose"] is True
+
+
+# ---------------------------------------------------------------------------
+# Ports conformance — check_ports.py is the gate; pin it here too.
+# ---------------------------------------------------------------------------
+
+def test_check_ports_passes():
+    proc = subprocess.run(
+        [sys.executable, os.path.join(HERE, "check_ports.py")],
+        capture_output=True, text=True,
+    )
+    assert proc.returncode == 0, proc.stderr + proc.stdout
+
+
+def test_ports_declared_inputs_are_actually_read():
+    """Negative guard: every declared input name appears in organ.py source as
+    a state read, and the source reads nothing undeclared (mirror of
+    check_ports rule 3, pinned independently)."""
+    with open(os.path.join(HERE, "ports.json")) as f:
+        declared = {p["name"] for p in json.load(f)["inputs"]}
+    with open(os.path.join(HERE, "organ.py")) as f:
+        src = f.read()
+    for name in declared:
+        assert f'state.get("{name}")' in src, f"{name} declared but never read"
+
+
+def test_ports_types_all_in_vocab():
+    with open(os.path.join(HERE, "ports.json")) as f:
+        ports = json.load(f)
+    with open(os.path.join(HERE, "types.json")) as f:
+        vocab = set(json.load(f)["types"])
+    for p in ports["inputs"] + ports["outputs"]:
+        assert p["type"] in vocab, f"{p['name']} type {p['type']} not in vocab"

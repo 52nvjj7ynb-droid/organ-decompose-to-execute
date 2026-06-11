@@ -51,9 +51,28 @@ The organ is pure — no env, no DB, no model call. The env thresholds the sourc
 reads (`D2E_SIZE_*`) become **context** knobs; the DB read the source performs
 (the persona's historical p50) becomes an injected **state** fact.
 
+## Ports (connection standard)
+
+`ports.json` declares the typed inputs/outputs; every type maps to the
+orchestrator's canonical `types.json` vocabulary. The orchestrator ref
+(`Data-Flow-Advisory/orchestrator@feat/drift-gate/types.json`) returned **404 at
+build time (2026-06-11)**, so `types.json` here vendors the JSON-primitive
+subset the ports use — reconcile against the canonical vocabulary when the ref
+is reachable. `check_ports.py` (wired into CI) asserts:
+
+1. `ports.json` parses with the `{inputs:[{name,type,required}],
+   outputs:[{name,type}]}` shape;
+2. every port type exists in the `types.json` vocabulary;
+3. `decide()` reads exactly the declared input names from `state`;
+4. `decide()` writes exactly the declared output names under `output`.
+
+Thresholds live in `context`, not `state`, so they are deliberately **not**
+ports — they are tuning knobs, not data flowing between organs.
+
 ## Run
 
 ```bash
 ORGAN_INPUT=samples/long_directive_decompose.json python3 organ.py
+python3 check_ports.py
 python -m pytest -v
 ```

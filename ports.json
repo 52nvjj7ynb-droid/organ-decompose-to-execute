@@ -1,0 +1,13 @@
+{
+  "inputs": [
+    {"name": "directive", "type": "string", "required": true},
+    {"name": "is_d2e_subtask", "type": "boolean", "required": false},
+    {"name": "historical_p50_seconds", "type": "number", "required": false},
+    {"name": "historical_sample_size", "type": "integer", "required": false}
+  ],
+  "outputs": [
+    {"name": "decompose", "type": "boolean"},
+    {"name": "reason", "type": "string"},
+    {"name": "signals", "type": "object"}
+  ]
+}
