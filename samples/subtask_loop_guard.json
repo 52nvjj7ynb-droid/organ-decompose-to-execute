@@ -1,0 +1,9 @@
+{
+  "state": {
+    "directive": "Implement the first sub-task: add the export endpoint and then register it on the blueprint, also add a unit test for each of the three content types across every tenant.",
+    "is_d2e_subtask": true,
+    "historical_p50_seconds": 700,
+    "historical_sample_size": 10
+  },
+  "context": {}
+}

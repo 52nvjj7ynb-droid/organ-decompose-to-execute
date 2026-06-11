@@ -1,0 +1,9 @@
+{
+  "state": {
+    "directive": "Investigate the slow blueprint regeneration on the YPZ tenant.",
+    "is_d2e_subtask": false,
+    "historical_p50_seconds": 940,
+    "historical_sample_size": 9
+  },
+  "context": {"p50_seconds_threshold": 600, "p50_min_sample": 5}
+}

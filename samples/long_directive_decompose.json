@@ -1,0 +1,9 @@
+{
+  "state": {
+    "directive": "Refactor the entire authentication subsystem so that every route handler under app/routes resolves the current tenant through a single shared dependency, migrate the legacy per-user OAuth token storage onto the in-account connector, rewrite the session middleware to validate scope on each request, backfill the new columns on the existing two production databases, update every template that renders a login affordance, regenerate the per-tenant branding cache that the login page depends on, audit the rate-limit table for stale login-code rows, document the new resolution order in the architecture notes, and add an integration test that exercises the full login-to-dashboard journey against a seeded multi-tenant fixture so we can prove no cross-tenant leakage survives the change under concurrent traffic.",
+    "is_d2e_subtask": false,
+    "historical_p50_seconds": null,
+    "historical_sample_size": 0
+  },
+  "context": {}
+}

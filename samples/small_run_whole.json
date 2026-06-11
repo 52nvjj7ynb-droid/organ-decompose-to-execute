@@ -1,0 +1,9 @@
+{
+  "state": {
+    "directive": "Fix the typo in the footer copyright year.",
+    "is_d2e_subtask": false,
+    "historical_p50_seconds": 90,
+    "historical_sample_size": 12
+  },
+  "context": {}
+}
